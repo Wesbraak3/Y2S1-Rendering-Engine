@@ -7,7 +7,7 @@
 #include <algorithm>
 #include "core/mesh.h"
 #include "core/assimpLoader.h"
-#include "core/Camera.h"
+#include "core/Camera/Camera.h"
 #include "core/texture.h"
 
 //#define MAC_CLION
@@ -34,7 +34,7 @@ float g_near = 0.1f;
 float g_far = 100.0f;
 float g_fov = 45.0f;
 
-float g_cameraSpeed = 5.0f;
+float g_cameraSpeed = 1.0f;
 
 static core::Camera g_camera(
     glm::vec3(0.0f, 0.0f, 10.0f),
@@ -70,6 +70,12 @@ void processInput(GLFWwindow *window) {
         glfwSetWindowShouldClose(window, true);
 
     if (glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS) {
+        g_camera.Translate(glm::vec3 (0,0,-1), g_cameraSpeed);
+    } if (glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS) {
+        g_camera.Translate(glm::vec3 (-1,0,0), g_cameraSpeed);
+    } if (glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS) {
+        g_camera.Translate(glm::vec3 (0,0,1), g_cameraSpeed);
+    } if (glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS) {
         g_camera.Translate(glm::vec3 (1,0,0), g_cameraSpeed);
     }
 }

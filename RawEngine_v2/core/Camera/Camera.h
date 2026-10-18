@@ -6,12 +6,11 @@
 
 //
 // Created by wesbr on 09/10/2026.
-//
 
 namespace core {
     class Camera {
     public:
-        Camera(glm::vec3 pos, glm::vec3 target, glm::vec3 ,float viewAngle, float near, float far, int width, int height);
+        Camera(glm::vec3 pos, glm::vec3 target, glm::vec3 up, float viewAngle, float near, float far, int width, int height);
 
         void Translate(glm::vec3 direction, float speed);
 
@@ -20,12 +19,13 @@ namespace core {
         glm::mat4 GetPVMatrix() const;
 
     private:
-        glm::vec3 cameraPos;
-        glm::vec3 cameraTarget;
-        glm::vec3 cameraUp;
+        glm::vec3 _cameraPos;
+        glm::vec3 _cameraFront;
+        glm::vec3 _cameraUp;
+        float _viewAngle;
 
-        float aspectRatio;
-
+        float _near, _far;
+        int _width, _height;
 
         // glm::vec3 cameraDirection;
         // glm::vec3 cameraRight;
@@ -35,7 +35,6 @@ namespace core {
         glm::mat4 projection;
         glm::mat4 PVMatrix;
 
-        void CalculateTransform();
         void CalculatePVMatrix();
     };
 }

@@ -40,7 +40,7 @@ double currentTime = glfwGetTime();
 double finishFrameTime = 0.0;
 float g_deltaTime = 0.0f;
 
-static core::Camera g_camera(
+static core::camera::Camera g_camera(
     glm::vec3(0.0f, 0.0f, 10.0f),
     glm::vec3(0.0f, 0.0f, 0.0f),
     glm::vec3(0.0f, 1.0f, 0.0f),
@@ -69,7 +69,7 @@ void ImGuiLogic() {
 static double g_lastX = 0.0, g_lastY = 0.0;
 static float  g_mouseSensitivity = 0.1f;
 static void cameraControls(GLFWwindow *window) {
-    // Camera Rotation
+    // camera Rotation
     double x, y;
     glfwGetCursorPos(window, &x, &y);
     auto dx = static_cast<float>(x - g_lastX);
@@ -79,7 +79,7 @@ static void cameraControls(GLFWwindow *window) {
 
     g_camera.Rotate(dx * g_mouseSensitivity, dy * g_mouseSensitivity);
 
-    // Camera Movement
+    // camera Movement
     glm::vec3 direction(0.0f);
     if (glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS) direction += glm::vec3( 0, 0, 1);
     if (glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS) direction += glm::vec3( -1, 0, 0);

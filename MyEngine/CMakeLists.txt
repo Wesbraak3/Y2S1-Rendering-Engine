@@ -18,6 +18,10 @@ set(IMGUI_SOURCES
         imgui/imgui_widgets.cpp
         imgui/backends/imgui_impl_glfw.cpp
         imgui/backends/imgui_impl_opengl3.cpp
+        core/scene/scene.cpp
+        core/scene/scene.h
+        core/scene/sceneManager.cpp
+        core/scene/sceneManager.h
 )
 
 add_executable(RawEngine main.cpp
@@ -31,8 +35,8 @@ add_executable(RawEngine main.cpp
         core/model.h
         core/texture.cpp
         core/texture.h
-        core/Camera/Camera.cpp
-        core/Camera/Camera.h
+        core/camera/Camera.cpp
+        core/camera/Camera.h
 )
 
 add_custom_command(

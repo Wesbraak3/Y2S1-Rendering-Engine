@@ -8,7 +8,7 @@
 
 #include <glm/ext/matrix_clip_space.hpp>
 
-namespace core {
+namespace core::camera {
     Camera::Camera(glm::vec3 pos, glm::vec3 target, glm::vec3 up, float viewAngle, float near, float far, int width, int height) {
         this->_cameraPos = pos;
         this->_worldUp = up;

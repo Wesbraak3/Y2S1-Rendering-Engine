@@ -114,8 +114,4 @@ namespace core::scene {
         suzanne->render(drawMode);
         glBindVertexArray(0);
     }
-
-    void scene::save() {
-
-    }
 }

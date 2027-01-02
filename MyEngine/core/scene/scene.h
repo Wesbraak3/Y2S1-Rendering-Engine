@@ -33,7 +33,6 @@ namespace core::scene {
         void render(const glm::mat4& pvMatrix, GLenum drawMode) const;
 
         void Load();
-        void save();
 
     private:
         std::string name;

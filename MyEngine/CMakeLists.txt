@@ -20,8 +20,8 @@ set(IMGUI_SOURCES
         imgui/backends/imgui_impl_opengl3.cpp
         core/scene/scene.cpp
         core/scene/scene.h
-        core/scene/sceneManager.cpp
-        core/scene/sceneManager.h
+        core/scene/object.cpp
+        core/scene/object.h
 )
 
 add_executable(RawEngine main.cpp

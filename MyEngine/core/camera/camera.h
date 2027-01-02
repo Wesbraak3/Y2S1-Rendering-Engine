@@ -3,14 +3,17 @@
 #include <glm/geometric.hpp>
 #include <glm/vec3.hpp>
 #include <glm/ext/matrix_transform.hpp>
+#include <glm/ext/matrix_clip_space.hpp>
 
 //
 // Created by wesbr on 09/10/2026.
 
 namespace core::camera {
-    class Camera {
+    class camera {
     public:
-        Camera(glm::vec3 pos, glm::vec3 target, glm::vec3 up, float viewAngle, float near, float far, int width, int height);
+        camera(glm::vec3 pos, glm::vec3 target, glm::vec3 up, float viewAngle, float near, float far, int width, int height);
+
+        ~camera() = default;
 
         glm::vec3 Front() const { return _cameraFront; }
         glm::vec3 Right() const { return _cameraRight; }
